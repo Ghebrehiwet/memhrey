@@ -1,72 +1,84 @@
 // lib/widgets/achieve_tile.dart
 import 'package:flutter/material.dart';
- 
+
 class AchieveTile extends StatelessWidget {
   final String id;
   final bool unlocked;
- 
+
   const AchieveTile({super.key, required this.id, required this.unlocked});
- 
+
+  // Each entry has a Tigrigna line and an English line, shown on separate rows
+  // so nothing gets cut off on narrow phones.
   static const _meta = {
     'level1_complete': {
       'icon': '🔤',
-      'title': 'መምህር ፊደላት - Alphabet Master',
-      'desc': 'ደረጃ 1 ወዲእኩም - Completed Level 1'
+      'ti': 'መምህር ፊደላት',
+      'en': 'Alphabet Master',
+      'desc_ti': 'ደረጃ 1 ወዲእኩም',
+      'desc_en': 'Completed Level 1',
     },
     'level2_complete': {
       'icon': '📝',
-      'title': 'ናይ ቃላት ብልሓተኛ - Word Wizard',
-      'desc': 'ደረጃ 2 ወዲእኩም - Completed Level 2'
+      'ti': 'ናይ ቃላት ብልሓተኛ',
+      'en': 'Word Wizard',
+      'desc_ti': 'ደረጃ 2 ወዲእኩም',
+      'desc_en': 'Completed Level 2',
     },
     'level3_complete': {
       'icon': '💬',
-      'title': 'ናይ ምሉእ ሓሳባት ምኩር  - Sentence Sage',
-      'desc': 'ደረጃ 3 ወዲእኩም - Completed Level 3'
+      'ti': 'ናይ ምሉእ ሓሳባት ምኩር',
+      'en': 'Sentence Sage',
+      'desc_ti': 'ደረጃ 3 ወዲእኩም',
+      'desc_en': 'Completed Level 3',
     },
     'all_levels_complete': {
       'icon': '🏆',
-      'title': 'Tigrigna Champion',
-      'desc': 'ደረጃ 1 ወዲእኩም - Completed all levels!'
+      'ti': 'ጎብለል ትግርኛ',
+      'en': 'Tigrigna Champion',
+      'desc_ti': 'ኩሎም ደረጃታት ወዲእኩም',
+      'desc_en': 'Completed all levels!',
     },
-    'xp_100': {'icon': '⭐', 'title': '100 XP', 'desc': '100 XP ኣኪብኩም - Earned 100 XP'},
-    'xp_500': {'icon': '🌟', 'title': '500 XP', 'desc': '500 XP ኣኪብኩም - Earned 500 XP'},
-    'xp_1000': {'icon': '💫', 'title': '1000 XP', 'desc': '1000 XP ኣኪብኩም - Earned 1000 XP'},
+    'xp_100': {'icon': '⭐', 'ti': '100 XP', 'en': '', 'desc_ti': '100 XP ኣኪብኩም', 'desc_en': 'Earned 100 XP'},
+    'xp_500': {'icon': '🌟', 'ti': '500 XP', 'en': '', 'desc_ti': '500 XP ኣኪብኩም', 'desc_en': 'Earned 500 XP'},
+    'xp_1000': {'icon': '💫', 'ti': '1000 XP', 'en': '', 'desc_ti': '1000 XP ኣኪብኩም', 'desc_en': 'Earned 1000 XP'},
   };
- 
+
   @override
   Widget build(BuildContext context) {
-    final m = _meta[id] ?? {'icon': '🎯', 'title': id, 'desc': ''};
+    final m = _meta[id] ?? {'icon': '🎯', 'ti': id, 'en': '', 'desc_ti': '', 'desc_en': ''};
+    final en = m['en']!;
     return Opacity(
-      opacity: unlocked ? 1.0 : 0.35,
+      opacity: unlocked ? 1.0 : 0.45,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: unlocked ? const Color(0xFFFFF9C4) : Colors.grey[100],
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-              color: unlocked
-                  ? const Color(0xFFFFD54F)
-                  : Colors.grey[300]!),
+          border: Border.all(color: unlocked ? const Color(0xFFFFD54F) : Colors.grey[300]!),
         ),
         child: Row(
           children: [
             Text(m['icon']!, style: const TextStyle(fontSize: 28)),
             const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(m['title']!,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 14)),
-                Text(m['desc']!,
-                    style:
-                        TextStyle(color: Colors.grey[600], fontSize: 12)),
-              ],
+            // Expanded lets the text wrap instead of being cut off.
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(m['ti']!,
+                      style: const TextStyle(fontFamily: 'AbyssinicaSIL', fontWeight: FontWeight.bold, fontSize: 15)),
+                  if (en.isNotEmpty)
+                    Text(en, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                  const SizedBox(height: 2),
+                  Text('${m['desc_ti']} · ${m['desc_en']}',
+                      style: TextStyle(fontFamily: 'AbyssinicaSIL', color: Colors.grey[700], fontSize: 12)),
+                ],
+              ),
             ),
-            const Spacer(),
-            if (unlocked)
-              const Icon(Icons.check_circle, color: Color(0xFFFFD54F)),
+            const SizedBox(width: 8),
+            Icon(unlocked ? Icons.check_circle : Icons.lock_outline,
+                color: unlocked ? const Color(0xFFFFB300) : Colors.grey[400]),
           ],
         ),
       ),

@@ -92,7 +92,7 @@ environment:
 # name: tigrigna_learn
 description: A Tigrigna language learning app for children with 4 progressive levels.
 # publish_to: 'none'
-version: 1.0.4+3
+version: 1.0.5+5
 
 # environment:
 #   sdk: '>=3.0.0 <4.0.0'
@@ -147,6 +147,7 @@ flutter:
     - assets/images/words/
     - assets/images/sentences/
     - assets/images/paragraphs/
+    - assets/images/signature.png
     # - assets/lottie/
   fonts:
     # - family: Nyala

@@ -141,14 +141,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   'xp_100', 'xp_500', 'xp_1000'];
     return Scaffold(
       backgroundColor: const Color(0xFFF0F2FF),
-      appBar: AppBar(title: const Text('Achievements'), backgroundColor: const Color(0xFF5C6BC0), foregroundColor: Colors.white),
+      appBar: AppBar(
+          title: const Text('ዓወታት - Achievements', style: TextStyle(fontFamily: 'AbyssinicaSIL')),
+          backgroundColor: const Color(0xFF5C6BC0),
+          foregroundColor: Colors.white),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
-        itemCount: all.length,
-        itemBuilder: (_, i) => AchieveTile(
-          id: all[i],
-          unlocked: progress.achievements.contains(all[i]),
-        ).animate().slideX(begin: 0.2, delay: (i * 80).ms, duration: 300.ms),
+        // Item 0 is the XP summary card; the achievement tiles follow it.
+        itemCount: all.length + 1,
+        itemBuilder: (_, i) {
+          if (i == 0) {
+            return const XpSummaryCard().animate().fadeIn(duration: 300.ms);
+          }
+          final id = all[i - 1];
+          return AchieveTile(
+            id: id,
+            unlocked: progress.achievements.contains(id),
+          ).animate().slideX(begin: 0.2, delay: (i * 80).ms, duration: 300.ms);
+        },
       ),
     );
   }

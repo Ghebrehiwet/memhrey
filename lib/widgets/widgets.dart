@@ -13,6 +13,7 @@ export 'option_tile.dart';
 export 'stat_badge.dart';
 export 'achieve_tile.dart';
 export 'emoji_box.dart';
+export 'xp_summary_card.dart';
 
 
 // lib/widgets/next_btn.dart
